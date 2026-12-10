@@ -7,14 +7,20 @@ templates = Jinja2Templates(directory="templates")
 
 @app.get("/")
 def booking_home(request: Request):
-    return templates.TemplateResponse("home.html", {"request": request})
-
+    return templates.TemplateResponse(
+        request=request,
+        name="home.html"
+    )
 
 @app.get("/book")
-def book_ride(request: Request):  
+def book_ride(request: Request):
     ride = generate_uber_ride_confirmation()
     result = send_to_event_hub(ride)
-    return templates.TemplateResponse("confirmation.html", {"request": request})
+
+    return templates.TemplateResponse(
+        request=request,
+        name="confirmation.html"
+    )
 
 
 if __name__ == "__main__":
